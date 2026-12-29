@@ -15,6 +15,9 @@ Run the application:
 ```bash
 mvn compile exec:java
 ```
+To run with your own file:
+update the resources folder
+```
 
 ## Choices and Assumptions
 
@@ -23,11 +26,16 @@ mvn compile exec:java
 - **`BigDecimal` and `long`**: Money calculations use `BigDecimal` (rounded to 2 decimal places) instead of `double` to avoid floating-point rounding bugs, and total units use `long` so large files do not overflow.
 - **Zero usage (`0`)**: A quantity of `0` (for example `VOICE,0` or `DATA,0`) is accepted as valid zero usage, since the rules only reject negative quantities and unknown usage types.
 - **Invalid numbers and check order**: Non-whole numbers (such as `DATA,abc` or `VOICE,12.5`) are rejected per record instead of stopping the whole bill. If a record has multiple issues (such as `FAX,-5`), usage type is checked first (`unknown usage type`).
+- Rows with missing or extra columns are also rejected. A missing header or unreadable file stops with an error.
 - **Formatting and spaces**: Usage types are case-insensitive (`voice` matches `VOICE`), extra spaces and blank lines are ignored, and the `Rejected records` section is left out if every record is valid.
 
 ## How I Used AI
 
-I used AI to help check my class design and think through edge cases for unit tests. I read through every class myself, ran the test suite on boundary cases, and checked that the sample data gives the expected `R114.85` total.
+I used AI to help write and review code and tests, find bugs and suggest fixes and I read through every class myself, ran the test suite on boundary cases, and checked that the sample data gives the expected `R114.85` total.
 
 ## What I Would Improve With More Time
+
+- Let the user choose a billing plan when running the application.
+- Give a clearer rejection reason for numbers that are too large.
+
 
