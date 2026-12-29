@@ -34,7 +34,7 @@ public class CsvUsageReader {
             if (rawLine == null || rawLine.isBlank()) {
                 continue;
             }
-            records.add(parseRecordLine(rawLine, i + 1));
+            records.add(parseRecordLine(rawLine));
         }
         return List.copyOf(records);
     }
@@ -49,12 +49,8 @@ public class CsvUsageReader {
         }
     }
 
-    private UsageRecord parseRecordLine(String line, int lineNumber) {
-        String[] parts = line.split(",", -1);
-        if (parts.length != 2) {
-            throw new IllegalArgumentException(
-                    "Malformed CSV row at line " + lineNumber + ": '" + line.trim() + "'");
-        }
-        return new UsageRecord(parts[0].trim(), parts[1].trim());
+    private UsageRecord parseRecordLine(String line) {
+        String[] parts = line.split(",", 2);
+        return new UsageRecord(parts[0], parts.length == 2 ? parts[1] : "");
     }
 }

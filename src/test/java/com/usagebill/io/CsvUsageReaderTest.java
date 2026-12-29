@@ -74,9 +74,12 @@ class CsvUsageReaderTest {
     }
 
     @Test
-    void rejectsMalformedRowColumnCount() {
-        assertThrows(IllegalArgumentException.class, () ->
-                reader.parseLines(List.of("type,quantity", "VOICE_ONLY"))
-        );
+    void keepsMalformedRowsSoTheyCanBeRejected() {
+        List<UsageRecord> records = reader.parseLines(List.of("type,quantity", "FAX", "VOICE,1,2"));
+
+        assertEquals(List.of(
+                new UsageRecord("FAX", ""),
+                new UsageRecord("VOICE", "1,2")
+        ), records);
     }
 }
