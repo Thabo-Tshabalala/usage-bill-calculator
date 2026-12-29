@@ -10,13 +10,10 @@ import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
 
 public class BillFormatter {
 
     public String format(Bill bill) {
-        Objects.requireNonNull(bill, "bill must not be null");
-
         List<String> lines = new ArrayList<>();
         lines.add(bill.planName() + ": monthly bill");
         lines.add("");

@@ -4,18 +4,15 @@ import java.math.BigDecimal;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
-import java.util.Objects;
 
 public record BillingPlan(String name, BigDecimal monthlyFee, Map<UsageType, UsageRate> rates) {
     public BillingPlan {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Plan name must not be blank");
         }
-        Objects.requireNonNull(monthlyFee, "monthlyFee must not be null");
         if (monthlyFee.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("monthlyFee must not be negative");
+            throw new IllegalArgumentException("Monthly fee must not be negative");
         }
-        Objects.requireNonNull(rates, "rates must not be null");
 
         EnumMap<UsageType, UsageRate> copy = new EnumMap<>(UsageType.class);
         copy.putAll(rates);
@@ -28,7 +25,6 @@ public record BillingPlan(String name, BigDecimal monthlyFee, Map<UsageType, Usa
     }
 
     public UsageRate rateFor(UsageType usageType) {
-        Objects.requireNonNull(usageType, "usageType must not be null");
         return rates.get(usageType);
     }
 

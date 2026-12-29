@@ -10,30 +10,18 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public class CsvUsageReader {
 
     public List<UsageRecord> read(Path filePath) throws IOException {
-        Objects.requireNonNull(filePath, "filePath must not be null");
-        try (BufferedReader reader = Files.newBufferedReader(filePath, StandardCharsets.UTF_8)) {
-            return read(reader);
-        }
+        return parseLines(Files.readAllLines(filePath, StandardCharsets.UTF_8));
     }
 
-    public List<UsageRecord> read(Reader reader) throws IOException {
-        Objects.requireNonNull(reader, "reader must not be null");
-        BufferedReader buffered = (reader instanceof BufferedReader br) ? br : new BufferedReader(reader);
-        List<String> lines = new ArrayList<>();
-        String line;
-        while ((line = buffered.readLine()) != null) {
-            lines.add(line);
-        }
-        return parseLines(lines);
+    public List<UsageRecord> read(Reader reader) {
+        return parseLines(new BufferedReader(reader).lines().toList());
     }
 
     public List<UsageRecord> parseLines(List<String> lines) {
-        Objects.requireNonNull(lines, "lines must not be null");
         if (lines.isEmpty()) {
             throw new IllegalArgumentException("CSV input is empty; expected header 'type,quantity'");
         }
@@ -52,9 +40,6 @@ public class CsvUsageReader {
     }
 
     private void validateHeader(String headerLine) {
-        if (headerLine == null) {
-            throw new IllegalArgumentException("CSV header must not be null");
-        }
         String[] columns = headerLine.replace("\uFEFF", "").split(",", -1);
         if (columns.length != 2
                 || !columns[0].trim().equalsIgnoreCase("type")
@@ -70,9 +55,6 @@ public class CsvUsageReader {
             throw new IllegalArgumentException(
                     "Malformed CSV row at line " + lineNumber + ": '" + line.trim() + "'");
         }
-
-        String type = parts[0].trim();
-        String quantityText = parts[1].trim();
-        return new UsageRecord(type, quantityText);
+        return new UsageRecord(parts[0].trim(), parts[1].trim());
     }
 }

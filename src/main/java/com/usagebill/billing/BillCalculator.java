@@ -30,14 +30,12 @@ public class BillCalculator {
     }
 
     public Bill calculate(List<UsageRecord> records) {
-        Objects.requireNonNull(records, "records must not be null");
-
         Map<UsageType, UsageAccumulator> accumulators = initializeAccumulators();
         List<RejectedRecord> rejectedRecords = new ArrayList<>();
 
         for (int i = 0; i < records.size(); i++) {
             int recordNumber = i + 1;
-            UsageRecord record = Objects.requireNonNull(records.get(i), "record must not be null");
+            UsageRecord record = records.get(i);
 
             Optional<UsageType> maybeType = UsageType.fromString(record.type());
             if (maybeType.isEmpty()) {
