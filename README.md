@@ -35,7 +35,8 @@ I used AI to help write and review code and tests, find bugs and suggest fixes a
 
 ## What I Would Improve With More Time
 
-- Let the user choose a billing plan when running the application.
+- Load plans from a config file: Smart plan prices and allowances are hardcoded in BillingPlan.smartPlan(). Reading plans from a config file would let us change prices or add plans without recompiling the code.
 - Give a clearer rejection reason for numbers that are too large.
+- Dynamic column spacing: BillFormatter uses fixed column widths, which works well for our bills, but sizing columns based on the longest value would keep the table aligned even if usage numbers get very large.
 
 
